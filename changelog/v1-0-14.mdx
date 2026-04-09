@@ -1,0 +1,48 @@
+---
+title: "v1.0.14"
+description: "Chat UX overhaul, feedback reporter, diagnostics dashboard, OpenCode runtime, MCP server improvements"
+date: "2026-04-09"
+---
+
+## v1.0.14 -- April 9, 2026
+
+### New Features
+
+- **Chat subagents panel** -- New panel displaying active subagents with real-time status, allowing visibility into parallel AI work streams.
+- **Chat tasks panel** -- Dedicated panel for viewing and managing in-flight tasks spawned by the AI orchestrator.
+- **Bottom drawer section** -- New collapsible drawer area in the chat surface for auxiliary panels (subagents, tasks, terminals).
+- **Feedback reporter modal** -- Enhanced feedback reporter with automatic diagnostics collection, replacing the previous minimal feedback form.
+- **Diagnostics dashboard** -- New diagnostics section in Settings for inspecting runtime health, service status, and configuration state.
+- **OpenCode runtime** -- Full integration of the OpenCode AI SDK with three new services:
+  - `openCodeServerManager` -- Manages OpenCode server lifecycle (spawn, health check, graceful shutdown).
+  - `openCodeInventory` -- Discovers and catalogs available OpenCode model providers.
+  - `openCodeRuntime` -- Bridges the ADE orchestrator to OpenCode-backed model execution.
+- **Claude cache TTL badge** -- New `ClaudeCacheTtlBadge` component showing remaining cache time-to-live for prompt-cached sessions.
+
+### Improvements
+
+- **Chat message list overhaul** -- Refactored `AgentChatMessageList` for cleaner rendering, better scroll behavior, and reduced re-renders.
+- **Work log block redesign** -- `ChatWorkLogBlock` updated with improved layout, collapsible sections, and clearer event grouping.
+- **Terminal drawer improvements** -- `ChatTerminalDrawer` now supports resizing and better session lifecycle display.
+- **Turn dividers** -- `ChatTurnDivider` redesigned with clearer visual separation between conversation turns.
+- **Command menu updates** -- `ChatCommandMenu` expanded with new action entries and improved keyboard navigation.
+- **Proposed plan card updates** -- `ChatProposedPlanCard` refined with better step rendering and approval UX.
+- **Model catalog panel** -- `ModelCatalogPanel` rewritten for clearer provider grouping and selection flow.
+- **Git toolbar updates** -- `ChatGitToolbar` now surfaces richer branch and commit context.
+- **Chat transcript row merging** -- Consecutive reasoning events are now merged into a single block; duplicate status events are deduplicated.
+- **MCP server enhancements** -- `mcpServer` expanded with new tool definitions, improved request validation, and broader capability registration.
+- **Chat execution summary** -- Improved summary generation with better token and timing breakdowns.
+- **AI orchestrator** -- `aiOrchestratorService` and `coordinatorAgent` updated with new coordination patterns and provider adapter hooks.
+
+### Bug Fixes
+
+- **Chat composer shell** -- Fixed layout shift when toggling between input modes.
+- **Session card** -- Corrected missing session metadata display in the terminal work view.
+- **Provider model selector** -- Fixed selection state not resetting when switching providers.
+- **ADE MCP launch** -- Corrected environment variable forwarding during MCP server spawn.
+
+### Housekeeping
+
+- Removed stale and brittle test suites: `CtoPage.test.tsx`, `CommitTimeline.test.tsx`, `missionHelpers.test.ts`, `PrAiResolverPanel.test.tsx`.
+- Added comprehensive test coverage for new services: `openCodeRuntime`, `openCodeServerManager`, `openCodeInventory`, `feedbackReporterService`, `DiagnosticsDashboardSection`, `ChatSubagentsPanel`, `claudeCacheTtl`, `AgentChatPane.submit`.
+- Added TypeScript type definitions for `chat`, `config`, `sessions`, and `opencode-ai-sdk`.
