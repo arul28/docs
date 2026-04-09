@@ -66,6 +66,17 @@
             ]
           }
         ]
+      },
+      {
+        "tab": "Changelog",
+        "groups": [
+          {
+            "group": "Releases",
+            "pages": [
+              "changelog/v1-0-14"
+            ]
+          }
+        ]
       }
     ],
     "global": {
